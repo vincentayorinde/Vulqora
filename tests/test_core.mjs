@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {normaliseReport,compareReports,counts} from '../docs/assets/core.mjs';
@@ -31,4 +32,11 @@ test('round trip and untrusted strings',()=>{
  const a=normaliseReport({...c,findings:[{...c.findings[0],title}]});
  assert.equal(a.findings[0].title,title);
  assert.deepEqual(normaliseReport(JSON.parse(JSON.stringify(a))),a);
+});
+
+test('public sample reports match synthetic demo',()=>{
+ const sampleCurrent=JSON.parse(readFileSync(new URL('../docs/samples/current.json',import.meta.url),'utf8'));
+ const sampleBaseline=JSON.parse(readFileSync(new URL('../docs/samples/baseline.json',import.meta.url),'utf8'));
+ assert.deepEqual(normaliseReport(sampleCurrent),c);
+ assert.deepEqual(normaliseReport(sampleBaseline),b);
 });

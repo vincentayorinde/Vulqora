@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "name": "Release 1.4.0",
+  "timestamp": "2026-12-28T09:00:00Z",
+  "scope": "demo.example",
+  "coverage": "synthetic-demo-v1",
+  "complete": true,
+  "findings": [
+    {
+      "id": "D-001",
+      "title": "Session cookie missing Secure attribute",
+      "severity": "high",
+      "asset": "demo.example",
+      "location": "/auth",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic response fixture: session cookie without Secure.",
+      "remediation": "Use secure transport and apply an appropriate Secure cookie attribute.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-002",
+      "title": "Cross-origin policy requires review",
+      "severity": "medium",
+      "asset": "demo.example",
+      "location": "/api/profile",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic policy observation; impact not established.",
+      "remediation": "Review permitted origins and explicit trust boundaries.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-003",
+      "title": "Content Security Policy not observed",
+      "severity": "medium",
+      "asset": "demo.example",
+      "location": "/",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic HTML header fixture without CSP.",
+      "remediation": "Define an appropriate Content-Security-Policy.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-004",
+      "title": "MIME type protection not observed",
+      "severity": "low",
+      "asset": "demo.example",
+      "location": "/",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic HTML fixture without X-Content-Type-Options.",
+      "remediation": "Review and set nosniff where appropriate.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-005",
+      "title": "Referrer Policy not observed",
+      "severity": "low",
+      "asset": "demo.example",
+      "location": "/account",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic header fixture without Referrer-Policy.",
+      "remediation": "Set an appropriate policy based on application needs.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-006",
+      "title": "Permissions Policy not observed",
+      "severity": "info",
+      "asset": "demo.example",
+      "location": "/",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic browser policy observation.",
+      "remediation": "Review feature restrictions.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-007",
+      "title": "Cache policy requires review",
+      "severity": "medium",
+      "asset": "demo.example",
+      "location": "/account",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic response metadata, no confidential content.",
+      "remediation": "Review caching requirements for authenticated responses.",
+      "confidence": "illustrative fixture"
+    },
+    {
+      "id": "D-008",
+      "title": "Transport configuration requires review",
+      "severity": "high",
+      "asset": "demo.example",
+      "location": "/settings",
+      "source": "synthetic-demo",
+      "evidence": "Synthetic configuration observation.",
+      "remediation": "Review secure transport requirements.",
+      "confidence": "illustrative fixture"
+    }
+  ]
+}

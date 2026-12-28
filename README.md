@@ -2,7 +2,7 @@
 
 **Find. Fix. Verify.**
 
-Vulqora is an open-source, local-first application security workspace. Its goal is to make assessment findings, changes between releases and remediation evidence easier to understand and review.
+Vulqora is an open-source application security workspace for developers, security teams, researchers and anyone learning application security. Its goal is to make assessment findings, changes between releases and remediation evidence easier to understand and review.
 
 [Explore the workspace](https://vincentayorinde.github.io/Vulqora/) · [Report an issue](https://github.com/vincentayorinde/Vulqora/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
@@ -14,6 +14,15 @@ Vulqora is an open-source, local-first application security workspace. Its goal 
 - A reproducible local lab, with and without example security headers.
 
 The checker reports configuration observations, not confirmed exploits. The public site does not scan remote targets. Broader scanning adapters, authenticated assessment and CI integration are planned, not implemented. This is an experimental v0.1, not a substitute for a professional security assessment.
+
+## How to use Vulqora
+
+1. [Open the workspace](https://vincentayorinde.github.io/Vulqora/workspace.html) and explore the synthetic demo.
+2. Download the [sample current report](https://vincentayorinde.github.io/Vulqora/samples/current.json) and [sample baseline](https://vincentayorinde.github.io/Vulqora/samples/baseline.json), or prepare your own reports using the [report schema](docs/report-schema.md).
+3. Import the current report first, followed by the baseline. The workspace compares matching declared scope and coverage.
+4. Search and filter findings, open evidence and remediation guidance, then reassess. Export the current report if you need to retain it.
+
+The public website does not perform scanning. You can generate reports using the included checker below, or contribute new report-producing adapters.
 
 ## Quickstart
 
@@ -46,7 +55,7 @@ For confidential assessments, use the local workspace and review imported files 
 
 - **Evidence first:** findings distinguish observed signals from independently verified vulnerabilities.
 - **Explicit scope:** compare only matching declared scope and coverage; missing findings require complete reports and subsequent verification.
-- **Local first:** no hosted scanner, API key, telemetry or sign-up.
+- **Private report handling:** no hosted scanner, API key, telemetry or sign-up.
 - **Reproducibility:** use documented report schemas, fixtures and tests.
 - **Responsible use:** assess only systems you own or are explicitly authorised to assess.
 

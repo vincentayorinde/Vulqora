@@ -28,7 +28,7 @@ function render(){
  });
  const rows=comparison.all.filter(r=>(view==="all"||r.status===view)&&(severity==="all"||r.severity===severity)&&
    [r.title,r.asset,r.id,r.location,r.source].join(" ").toLowerCase().includes(query.toLowerCase()));
- $("findings").replaceChildren();$("row-count").textContent=rows.length+" findings";
+ $("findings").replaceChildren();$("row-count").textContent=rows.length+(rows.length===1?" finding":" findings");
  each(rows,r=>{
    const tr=node("tr",""),title=node("td","");
    const btn=node("button",r.title,"finding-link");btn.type="button";btn.addEventListener("click",()=>show(r));title.append(btn,node("div",r.location,"table-sub"));
