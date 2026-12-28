@@ -6,6 +6,12 @@ Vulqora is an open-source application security workspace for developers, securit
 
 [Explore the workspace](https://vincentayorinde.github.io/Vulqora/) · [Report an issue](https://github.com/vincentayorinde/Vulqora/issues/new/choose) · [Contribute](CONTRIBUTING.md)
 
+## Watch Vulqora
+
+[Watch the product walkthrough](https://vincentayorinde.github.io/Vulqora/#video-guide) · [Download the 29-second announcement](https://vincentayorinde.github.io/Vulqora/media/announcement.mp4) · [Rebuild the films](tools/video/README.md)
+
+Both original full-HD films are designed for sound-off viewing. The walkthrough covers the sample workspace, report templates, comparison and local lab. Captions and a written transcript are available on the website.
+
 ## What works today
 
 - Interactive browser workspace with a clearly labelled synthetic assessment.
