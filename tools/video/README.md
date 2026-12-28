@@ -1,24 +1,22 @@
-# Vulqora films
+# Vulqora product films
 
-Original, caption-led product walkthrough and announcement, using recorded screenshots of the public Vulqora interface (synthetic sample data). The films contain no copyrighted music, narration, external footage or third-party video-generation service.
+The current films are original narrated motion designs based on actual captures of Vulqora's public workspace using only synthetic sample data. They combine animated typography, camera motion, highlights, cursor demonstrations and verified local-lab results, with an original voice-over and instrumental score. There is no external footage.
 
-## Rebuild for free
+## Rebuild locally
 
-Install Python 3.11+, FFmpeg and Pillow. The renderer uses Inter when available; DejaVu Sans is the fallback. Set VULQORA_FONT_DIR to a directory containing Inter_400Regular.ttf and Inter_700Bold.ttf to match the original typography.
+Requirements: Python 3, Pillow, NumPy, FFmpeg (including libx264), and Inter or DejaVu Sans fonts.
 
 ```sh
-python -m pip install Pillow
-python tools/video/render.py --film both
+python -m pip install pillow numpy
+python tools/video/render-film.py
 ```
 
-Outputs are written to docs/media/: MP4 files (1920×1080, 24 fps), JPEG posters and WebVTT captions. Pass `--film announcement` or `--film tutorial` to render just one. No API credentials, paid editor, plugin or internet connection are needed once the dependencies are installed.
+The renderer uses the captured interface states in `film-captures/` and the final stereo narration/music mix in `film-audio.m4a`. It renders a 54-second tutorial and 38.2-second social cut as 1920 × 1080, 30 fps H.264/AAC MP4s, plus JPEG posters, in `docs/media/`. The English WebVTT caption files are stored alongside the films.
 
-Change the scene descriptions, titles, durations and screenshot crops in render.py as the product evolves. Recapture the screenshots in captures/ from the synthetic demo only; never include a real assessment or personal information. The local lab commands shown in the tutorial are the same as those in the local guide.
+No generator account, API key or paid video editor is required to rebuild from these committed assets. The optional `VULQORA_FONT_DIR` environment variable points to a folder containing Inter_400Regular.ttf and Inter_700Bold.ttf; otherwise the renderer uses DejaVu Sans. Update the captures and target rectangles when the interface changes. Never capture real assessments or personal information.
 
-## Use and share
+The original caption-led silent renderer, `render.py`, and its captures are retained for reference. The website and repository documentation now point to the narrated editions.
 
-- [Product walkthrough](https://vincentayorinde.github.io/Vulqora/#video-guide) — 1:42.
-- [Announcement MP4](https://vincentayorinde.github.io/Vulqora/media/announcement.mp4) — 0:29, suitable for X and LinkedIn.
-- Both films are silent by design; important information is visible in the frame, and captions are included as separate WebVTT tracks.
-
-The source and original captures are distributed under the repository's Apache-2.0 licence.
+- [Product walkthrough](https://vincentayorinde.github.io/Vulqora/#video-guide) — 0:54.
+- [Announcement MP4](https://vincentayorinde.github.io/Vulqora/media/announcement-v2.mp4) — 0:38, suitable for X and LinkedIn.
+- [Local guide](https://vincentayorinde.github.io/Vulqora/guide.html) — complete, copyable installation and lab commands.

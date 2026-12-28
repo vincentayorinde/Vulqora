@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:03.200 --> 00:00:06.600
+Security findings are only useful when you can act on them.
+
+00:00:07.200 --> 00:00:12.300
+Meet Vulqora, an open-source workspace for application security.
+
+00:00:12.900 --> 00:00:17.500
+Explore the sample assessment, or bring your own.
+
+00:00:18.400 --> 00:00:24.200
+Open the templates, create a report, and import your current assessment.
+
+00:00:24.900 --> 00:00:30.000
+Add a matching baseline to see what is new, what persists,
+
+00:00:30.300 --> 00:00:35.300
+and what is no longer observed.
+
+00:00:36.400 --> 00:00:41.700
+Inspect each finding, review its evidence, then reassess locally using the included lab.
+
+00:00:42.200 --> 00:00:45.700
+No account. No hosted scanning.
+
+00:00:46.300 --> 00:00:49.900
+Explore, star, fork, and contribute.
+
+00:00:50.600 --> 00:00:53.600
+Vulqora. Find. Fix. Verify.
