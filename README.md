@@ -1,0 +1,68 @@
+# Vulqora
+
+**Find. Fix. Verify.**
+
+Vulqora is an open-source, local-first application security workspace. Its goal is to make assessment findings, changes between releases and remediation evidence easier to understand and review.
+
+[Explore the workspace](https://vincentayorinde.github.io/Vulqora/) · [Report an issue](https://github.com/vincentayorinde/Vulqora/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+## What works today
+
+- Interactive browser workspace with a clearly labelled synthetic assessment.
+- Import and export Vulqora JSON reports, inspect findings, filter by severity and compare matching assessment scopes.
+- A dependency-free Python checker that makes one HTTP request to an explicitly specified loopback origin and records missing browser security headers on a successful HTML root response.
+- A reproducible local lab, with and without example security headers.
+
+The checker reports configuration observations, not confirmed exploits. The public site does not scan remote targets. Broader scanning adapters, authenticated assessment and CI integration are planned, not implemented. This is an experimental v0.1, not a substitute for a professional security assessment.
+
+## Quickstart
+
+Requires Python 3.11+; no external Python packages.
+
+```sh
+git clone https://github.com/vincentayorinde/Vulqora.git
+cd Vulqora
+python -m vulqora.lab
+```
+
+In another terminal, from the repository root:
+
+```sh
+python -m vulqora --url http://127.0.0.1:8765 --output baseline.json
+```
+
+Stop the lab, then restart it with `python -m vulqora.lab --hardened`. Run:
+
+```sh
+python -m vulqora --url http://127.0.0.1:8765 --output current.json
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open [http://127.0.0.1:8000/workspace.html](http://127.0.0.1:8000/workspace.html), import **current.json**, then **baseline.json**. The initial lab produces four observations; the hardened example produces zero for the same four presence checks. The comparison identifies four observations no longer seen, not four proven fixes.
+
+For confidential assessments, use the local workspace and review imported files before sharing. Reports are parsed in browser memory, never uploaded by the workspace, and not persisted by it. The hosted site itself necessarily uses GitHub Pages to deliver static files.
+
+## Design principles
+
+- **Evidence first:** findings distinguish observed signals from independently verified vulnerabilities.
+- **Explicit scope:** compare only matching declared scope and coverage; missing findings require complete reports and subsequent verification.
+- **Local first:** no hosted scanner, API key, telemetry or sign-up.
+- **Reproducibility:** use documented report schemas, fixtures and tests.
+- **Responsible use:** assess only systems you own or are explicitly authorised to assess.
+
+Read the [report format](docs/report-schema.md), [architecture and boundaries](docs/architecture.md), [roadmap](ROADMAP.md), and [security policy](SECURITY.md).
+
+## Contributing
+
+Contributions are welcome: report-format improvements, reproducible fixtures, documentation, accessibility, tests, and carefully scoped scanner adapters. See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+```sh
+python -m unittest discover -s tests -v
+node --test tests/test_core.mjs
+```
+
+Node.js 20+ is required for the JavaScript tests. No build step is needed for the web interface.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
