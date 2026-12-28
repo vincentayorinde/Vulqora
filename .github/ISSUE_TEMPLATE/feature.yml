@@ -1,0 +1,17 @@
+name: Feature or research proposal
+description: Propose an improvement with evidence and clear scope
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and proposed outcome
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Approach, alternatives and acceptance criteria
+      description: For scanner changes include authorisation, scope, bounds, failure handling and local fixture plan.
+    validations:
+      required: true

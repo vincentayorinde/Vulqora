@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible non-sensitive defect
+title: "[Bug] "
+labels: []
+body:
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Expected and actual behaviour
+      description: Include version, environment and a minimal synthetic reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true

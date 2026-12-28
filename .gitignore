@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+report.json
+baseline.json
+current.json
+.DS_Store
