@@ -171,8 +171,6 @@ def render(name, scenes):
             # Keep titles within safe margins and terminal commands fully visible.
             z="1+0.010*(1-cos(PI*on/"+str(n-1)+"))/2"
             vf=f"scale=3840:2160,zoompan=z='{z}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s={W}x{H}:fps={FPS},fade=t=in:st=0:d=0.22,fade=t=out:st={duration-0.18}:d=0.18"
-            if s[3] and s[4]!="terminal":
-                pass
             subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-threads","2","-i",str(master),
                  "-vf",vf,"-frames:v",str(n),"-c:v","libx264","-threads","2","-preset","fast","-crf","29",
                  "-pix_fmt","yuv420p","-movflags","+faststart",str(clip)],check=True)
@@ -183,7 +181,7 @@ def render(name, scenes):
         return f"{int(sec//3600):02d}:{int(sec//60)%60:02d}:{int(sec)%60:02d}.000"
     start=0; subtitles=["WEBVTT",""]
     for duration,label,heading,desc,element,crop,_ in scenes:
-        subtitles.extend([f"{ts(start)} --> {ts(start+duration)}",heading.replace("\n"," ")+". "+desc,""])
+        subtitles.extend([f"{ts(start)} --> {ts(start+duration)}",heading.replace("\n"," ").rstrip(".")+". "+desc,""])
         start+=duration
     (OUT/(name+".vtt")).write_text("\n".join(subtitles)+"\n")
     print(f"Created {name}.mp4: {total}s",flush=True)

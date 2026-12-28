@@ -1,35 +1,35 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:06.000
-Find. Fix. Verify.. A practical guide to open-source application security.
+Find. Fix. Verify. A practical guide to open-source application security.
 
 00:00:06.000 --> 00:00:15.000
-Open the workspace.. Select Explore workspace. The synthetic demo is ready to use — no account or setup.
+Open the workspace. Select Explore workspace. The synthetic demo is ready to use — no account or setup.
 
 00:00:15.000 --> 00:00:24.000
-See what changed.. The sample shows 8 observations, 2 new and 1 no longer observed. Compare evidence, not just counts.
+See what changed. The sample shows 8 observations, 2 new and 1 no longer observed. Compare evidence, not just counts.
 
 00:00:24.000 --> 00:00:33.000
-Start with better evidence.. Download the baseline and current JSON templates. Use the findings register or worksheet to organise your assessment.
+Start with better evidence. Download the baseline and current JSON templates. Use the findings register or worksheet to organise your assessment.
 
 00:00:33.000 --> 00:00:43.000
-Build a report.. Open Create a report. Add the assessment name, authorised scope, coverage and findings. Mark partial coverage as incomplete.
+Build a report. Open Create a report. Add the assessment name, authorised scope, coverage and findings. Mark partial coverage as incomplete.
 
 00:00:43.000 --> 00:00:53.000
-Import both assessments.. Import current first, then baseline. Match declared scope and coverage. Keep finding identifiers stable.
+Import both assessments. Import current first, then baseline. Match declared scope and coverage. Keep finding identifiers stable.
 
 00:00:53.000 --> 00:01:03.000
-Read the evidence.. Filter by severity or status. Open a finding to review its evidence and remediation guidance. Not observed does not mean fixed.
+Read the evidence. Filter by severity or status. Open a finding to review its evidence and remediation guidance. Not observed does not mean fixed.
 
 00:01:03.000 --> 00:01:14.000
-Run on your machine.. Install Git and Python 3.11+. Use Terminal A to serve the static workspace. Open the URL in your browser.
+Run on your machine. Install Git and Python 3.11+. Use Terminal A to serve the static workspace. Open the URL in your browser.
 
 00:01:14.000 --> 00:01:24.000
-Create a local baseline.. Run the included lab in Terminal B. Leave it running, then use Terminal C to check the four header-presence controls.
+Create a local baseline. Run the included lab in Terminal B. Leave it running, then use Terminal C to check the four header-presence controls.
 
 00:01:24.000 --> 00:01:35.000
-Check the change.. Stop the lab with Ctrl+C in Terminal B. Restart hardened, then run the checker again. Import current.json and baseline.json.
+Check the change. Stop the lab with Ctrl+C in Terminal B. Restart hardened, then run the checker again. Import current.json and baseline.json.
 
 00:01:35.000 --> 00:01:42.000
-Make security more accessible.. Explore the demo. Report an issue. Star, fork or contribute on GitHub.
+Make security more accessible. Explore the demo. Report an issue. Star, fork or contribute on GitHub.
 
