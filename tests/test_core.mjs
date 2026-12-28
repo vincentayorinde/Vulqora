@@ -40,3 +40,11 @@ test('public sample reports match synthetic demo',()=>{
  assert.deepEqual(normaliseReport(sampleCurrent),c);
  assert.deepEqual(normaliseReport(sampleBaseline),b);
 });
+
+test('blank templates import with incomplete assessment status',()=>{
+ const initial=normaliseReport(JSON.parse(readFileSync(new URL('../docs/templates/baseline.json',import.meta.url),'utf8')));
+ const followUp=normaliseReport(JSON.parse(readFileSync(new URL('../docs/templates/current.json',import.meta.url),'utf8')));
+ assert.equal(initial.complete,false); assert.equal(followUp.complete,false);
+ assert.deepEqual(initial.findings,[]); assert.deepEqual(followUp.findings,[]);
+ assert.equal(compareReports(followUp,initial).absent.length,0);
+});

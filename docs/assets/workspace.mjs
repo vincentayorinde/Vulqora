@@ -17,7 +17,7 @@ function render(){
  $("baseline-label").textContent=baseline?baseline.name:"No baseline";
  $("mode-label").textContent=demo?"Synthetic demo":"Local report";
  $("mode-label").classList.toggle("demo",demo);
- $("context").textContent=comparison.comparable?"Comparing reports with matching declared scope and coverage.":"No comparable baseline: findings are observed only.";
+ $("context").textContent=!current.complete?"Current assessment marked incomplete. Counts reflect recorded observations only.":comparison.comparable&&!baseline.complete?"Baseline marked incomplete. New means not recorded in the supplied baseline.":comparison.comparable?"Comparing reports with matching declared scope and coverage.":"No comparable baseline: findings are observed only.";
  $("bars").replaceChildren();
  each(SEVERITIES,s=>{
    const item=node("div","","bar-row"),top=node("div","","bar-label");

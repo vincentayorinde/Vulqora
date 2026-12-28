@@ -15,6 +15,15 @@ Vulqora is an open-source application security workspace for developers, securit
 
 The checker reports configuration observations, not confirmed exploits. The public site does not scan remote targets. Broader scanning adapters, authenticated assessment and CI integration are planned, not implemented. This is an experimental v0.1, not a substitute for a professional security assessment.
 
+## Assessment resources
+
+- [Template library and browser-based report builder](https://vincentayorinde.github.io/Vulqora/templates.html)
+- [Local setup guide for Windows, macOS and Linux](https://vincentayorinde.github.io/Vulqora/guide.html)
+- [Editable baseline and current JSON templates](docs/templates/)
+- [Finding register CSV](docs/templates/finding-register.csv) and [assessment worksheet](docs/templates/assessment-worksheet.md)
+
+The blank JSON reports are incomplete and contain no observations. Replace placeholders with the real assessment scope and coverage. CSV and Markdown support manual preparation; only compatible JSON imports into the workspace.
+
 ## How to use Vulqora
 
 1. [Open the workspace](https://vincentayorinde.github.io/Vulqora/workspace.html) and explore the synthetic demo.
@@ -26,7 +35,7 @@ The public website does not perform scanning. You can generate reports using the
 
 ## Quickstart
 
-Requires Python 3.11+; no external Python packages.
+Requires Python 3.11+; no external Python packages. See the [illustrated local setup guide](https://vincentayorinde.github.io/Vulqora/guide.html) for operating-system-specific commands, separate terminal sessions and troubleshooting.
 
 ```sh
 git clone https://github.com/vincentayorinde/Vulqora.git

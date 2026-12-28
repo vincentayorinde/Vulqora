@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "Initial assessment — baseline",
+  "timestamp": "",
+  "scope": "REPLACE_WITH_ASSET_SCOPE",
+  "coverage": "REPLACE_WITH_ASSESSMENT_COVERAGE",
+  "complete": false,
+  "findings": []
+}
